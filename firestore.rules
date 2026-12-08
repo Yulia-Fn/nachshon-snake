@@ -1,0 +1,34 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // תוצאות המשחק – לוח המובילים
+    match /scores/{scoreId} {
+      // כל אחד יכול לקרוא את לוח המובילים
+      allow read: if true;
+
+      // יצירה: רק משתמש מחובר (אנונימי), רק בשם עצמו, ורק עם השדות המותרים
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid', 'nickname', 'score', 'createdAt'])
+        && request.resource.data.keys().hasAll(['uid', 'nickname', 'score', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.nickname is string
+        && request.resource.data.nickname.size() >= 2
+        && request.resource.data.nickname.size() <= 15
+        && request.resource.data.score is int
+        && request.resource.data.score > 0
+        && request.resource.data.score <= 4000
+        && request.resource.data.score % 10 == 0
+        && request.resource.data.createdAt == request.time;
+
+      // אי אפשר לשנות או למחוק תוצאות
+      allow update, delete: if false;
+    }
+
+    // כל השאר חסום
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

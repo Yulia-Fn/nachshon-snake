@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d2418">
+  <title>נחשון</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+
+    <!-- מסך 1: פתיחה והוראות -->
+    <section id="screen-welcome" class="screen">
+      <h1 class="logo">🐍 נחשון</h1>
+      <p class="tagline">משחק הנחש הקלאסי, עם לוח מובילים משותף</p>
+      <div class="card">
+        <h2>איך משחקים?</h2>
+        <ul class="rules">
+          <li>מכוונים את הנחש אל התפוחים 🍎. כל תפוח = <b>10 נקודות</b>, והנחש מתארך.</li>
+          <li>כל 5 תפוחים הנחש <b>מאיץ</b>.</li>
+          <li>פגיעה בקיר או בגוף של הנחש = סוף המשחק.</li>
+        </ul>
+        <h2>שליטה</h2>
+        <ul class="rules">
+          <li>💻 מחשב: חיצים או <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>, השהיה ברווח.</li>
+          <li>📱 נייד: החלקה על הלוח או כפתורי החיצים.</li>
+        </ul>
+      </div>
+      <div class="actions">
+        <button id="btn-start" class="btn primary">התחל לשחק</button>
+        <button id="btn-board" class="btn">🏆 לוח מובילים</button>
+      </div>
+    </section>
+
+    <!-- מסך 2: כינוי -->
+    <section id="screen-nickname" class="screen" hidden>
+      <h1>מה הכינוי שלך?</h1>
+      <form id="nick-form" class="card" novalidate>
+        <label for="nick-input">כינוי (2–15 תווים) שיופיע בלוח המובילים</label>
+        <input id="nick-input" type="text" maxlength="15" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="לדוגמה: נחש_על" required>
+        <p id="nick-error" class="error" role="alert"></p>
+        <p class="note">🔒 לא נאסף שום מידע אישי מלבד הכינוי. אל תשתמשו בשם המלא.</p>
+        <div class="actions">
+          <button type="submit" class="btn primary">יאללה!</button>
+          <button type="button" class="btn" data-go="welcome">חזרה</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- מסך 3: משחק -->
+    <section id="screen-game" class="screen" hidden>
+      <div class="hud">
+        <span class="hud-item">👤 <b id="hud-nick"></b></span>
+        <span class="hud-item">ניקוד <b id="hud-score">0</b></span>
+        <span class="hud-item">שיא <b id="hud-best">0</b></span>
+        <button id="btn-pause" class="btn small" aria-label="השהיה">⏸</button>
+      </div>
+      <div class="board-wrap">
+        <canvas id="board" aria-label="לוח המשחק"></canvas>
+      </div>
+      <div class="dpad" aria-label="כפתורי שליטה">
+        <button data-dir="up" aria-label="למעלה">▲</button>
+        <button data-dir="left" aria-label="שמאלה">◀</button>
+        <button data-dir="right" aria-label="ימינה">▶</button>
+        <button data-dir="down" aria-label="למטה">▼</button>
+      </div>
+    </section>
+
+    <!-- מסך 4: תוצאות ולוח מובילים -->
+    <section id="screen-results" class="screen" hidden>
+      <div id="result-box" class="card result">
+        <h1>המשחק נגמר!</h1>
+        <p class="big-score"><span id="final-score">0</span> נקודות</p>
+        <p id="new-best" class="new-best" hidden>🎉 שיא אישי חדש!</p>
+        <p id="save-status" class="note"></p>
+      </div>
+      <div class="card">
+        <h2>🏆 לוח המובילים</h2>
+        <ol id="leaderboard" class="leaderboard"></ol>
+        <p id="board-status" class="note"></p>
+      </div>
+      <div class="actions">
+        <button id="btn-again" class="btn primary">שחק שוב</button>
+        <button class="btn" data-go="welcome">לתפריט</button>
+      </div>
+    </section>
+
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
